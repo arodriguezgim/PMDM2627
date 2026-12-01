@@ -1,5 +1,5 @@
+import 'package:api_rest_2/providers/rickmorty_provider.dart';
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 
 class HomeScreen extends StatelessWidget {
    
@@ -11,11 +11,18 @@ class HomeScreen extends StatelessWidget {
       appBar: AppBar(
         title: Text('Rick & Morty'),
         centerTitle: true,),
-      body: Center(
-         child: ElevatedButton(onPressed: () {
-           context.go('/detalle');
-         }, child: Text('Ir a Detalle'))
-      ),
+      body: FutureBuilder(
+        future: RickMortyProvider().obtenerPersonajes(), 
+        builder: (context, snapshot) {
+          if ( snapshot.hasError) {
+            return Center(child: Text('Se ha producido un error'));
+          }
+          else if ( snapshot.connectionState == ConnectionState.waiting ) {
+            return Center(child: CircularProgressIndicator.adaptive());
+          } else {
+            return Center(child: Text('Datos recibidos'));
+          }
+        },)
     );
   }
 }
