@@ -1,3 +1,4 @@
+import 'package:api_rest_2/model/personaje.dart';
 import 'package:api_rest_2/presentation/screens/home_screen.dart';
 import 'package:api_rest_2/presentation/screens/screens.dart';
 import 'package:api_rest_2/providers/rickmorty_provider.dart';
@@ -21,9 +22,10 @@ final GoRouter _router = GoRouter(routes: [
       GoRoute(
         path: '/detalle',
         builder: (context, state) {
-          return DetailScreen();
+          final personaje = state.extra as Personaje;
+          return DetailScreen( personaje: personaje,);
         },
-        )
+      )
     ]
     ),
   
