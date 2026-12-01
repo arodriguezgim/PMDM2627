@@ -1,9 +1,15 @@
 import 'package:api_rest_2/presentation/screens/home_screen.dart';
 import 'package:api_rest_2/presentation/screens/screens.dart';
+import 'package:api_rest_2/providers/rickmorty_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
-void main() => runApp(const MyApp());
+void main() => runApp(MultiProvider(
+  providers: [
+    ChangeNotifierProvider(create: (context) => RickMortyProvider(),)
+  ],
+  child: const MyApp()));
 
 final GoRouter _router = GoRouter(routes: [
   GoRoute(
