@@ -9,11 +9,30 @@ class DetailScreen extends StatelessWidget {
   
   @override
   Widget build(BuildContext context) {
+
+    // Obtenemos el ancho y el alto de la pantalla del dispositivo.
+    final size = MediaQuery.of(context).size;
+
     return Scaffold(
       appBar: AppBar(title: Text( personaje.name ?? 'Sin Nombre' ),),
-      body: Center(
-         child: Text('Detalle de ${personaje.name}'),
-      ),
+      body: SizedBox(
+        width: double.infinity,
+        height: double.infinity,
+        child: Column(
+          children: [
+            SizedBox(
+              height: size.height *0.35,
+              width: double.infinity,
+              child: Hero(
+                tag: personaje.id!,
+                child: Image.network(
+                  personaje.image!,
+                  fit: .cover,),
+              ),
+            )
+          ],
+        ),
+      )
     );
   }
 }
