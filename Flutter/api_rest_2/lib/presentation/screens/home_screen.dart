@@ -78,6 +78,9 @@ class ListaPersonajes extends StatelessWidget {
     return GridView.builder(
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 2,
+            childAspectRatio: 0.87,
+            mainAxisSpacing: 10,
+            crossAxisSpacing: 10 
             ), 
           itemCount: isLoading 
             ? rickmortyProvider.personajes.length + 2
@@ -97,7 +100,7 @@ class ListaPersonajes extends StatelessWidget {
                       Expanded(
                             child: FadeInImage(
                                 placeholder: AssetImage('assets/portal.gif'), 
-                                image: NetworkImage(personaje.image!),
+                                image: NetworkImage(personaje.image ?? 'assets/portal.gif'),
                             ),
                           ),
                       Text( personaje.name!, style: TextStyle(fontSize: 16, overflow: .ellipsis),),
