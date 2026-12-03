@@ -3,59 +3,113 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
    
   const HomeScreen({super.key});
-  
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+
+  final scrollController = ScrollController(); // Este controlador me servirá para saber cuando llego abajo
+  int pagina = 1;
+  bool isLoading = false; 
+
+  @override
+  void initState() {
+    super.initState();
+    final rickAndMortyProvider = Provider.of<RickMortyProvider>(context, listen: false);
+    rickAndMortyProvider.obtenerPersonajes(pagina);
+    scrollController.addListener(() async {
+      if ( scrollController.position.pixels == scrollController.position.maxScrollExtent ){
+        setState(() {
+          isLoading = true;
+        });
+        pagina++;
+        await rickAndMortyProvider.obtenerPersonajes( pagina );
+        setState(() {
+          isLoading = false;
+        });
+      }
+    },);
+
+  }
+
   @override
   Widget build(BuildContext context) {
 
-    final rickAndMortyProvider = RickMortyProvider();
-    
-    
+    final rickAndMortyProvider = Provider.of<RickMortyProvider>(context);
     return Scaffold(
       appBar: AppBar(
         title: Text('Rick & Morty'),
         centerTitle: true,),
-      body: FutureBuilder(
-        future: rickAndMortyProvider.obtenerPersonajes(),
-        builder: (context, snapshot) {
-          if ( snapshot.hasError) {
-            return Center(child: Text('Se ha producido un error'));
-          }
-          else if ( snapshot.connectionState == ConnectionState.waiting ) {
-            return Center(child: CircularProgressIndicator.adaptive());
-          } else {
-            // Tengo una lista con datos
-            
-            final _controller = ScrollController();
-            final _personajes = rickAndMortyProvider.personajes;
-
-            return GridView.builder(
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
-                ), 
-              itemCount: _personajes.length,
-              controller: _controller,
-              itemBuilder: (context, index) {
-                final personaje = _personajes[index];
-                return GestureDetector(
-                  onTap: () {
-                    context.go('detalle', extra: personaje);
-                  },
-                  child: Card(
-                    child: Column(
-                      children: [
-                        Expanded(child: Image.network(personaje.image, fit: .cover,)),
-                        Text( personaje.name, style: TextStyle(fontSize: 16, overflow: .ellipsis),)
-                      ],
-                    )
-                  ),
-                );
-              },
-            );
-          }
-        },)
+        body: SizedBox(
+          height: double.infinity,
+          width: double.infinity,
+          child: rickAndMortyProvider.personajes.isNotEmpty 
+                ? ListaPersonajes(
+                  controller: scrollController,
+                  isLoading: isLoading,
+                  rickmortyProvider: rickAndMortyProvider,
+                )
+                : Center(child: CircularProgressIndicator.adaptive(),)
+        )
+        
     );
+  }
+}
+
+class ListaPersonajes extends StatelessWidget {
+  const new({
+    super.key,
+    required this._controller,
+    required this.rickmortyProvider,
+    required this.isLoading
+  });
+
+  final RickMortyProvider rickmortyProvider;
+  final ScrollController _controller;
+  final bool isLoading;
+
+  @override
+  Widget build(BuildContext context) {
+    return GridView.builder(
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 2,
+            ), 
+          itemCount: isLoading 
+            ? rickmortyProvider.personajes.length + 2
+            : rickmortyProvider.personajes.length,
+          controller: _controller,
+          itemBuilder: (context, index) {
+
+            if ( index < rickmortyProvider.personajes.length ) {
+              final personaje = rickmortyProvider.personajes[index];
+              return GestureDetector(
+                onTap: () {
+                  context.go('detalle', extra: personaje);
+                },
+                child: Card(
+                  child: Column(
+                    children: [
+                      Expanded(
+                            child: FadeInImage(
+                                placeholder: AssetImage('assets/portal.gif'), 
+                                image: NetworkImage(personaje.image!),
+                            ),
+                          ),
+                      Text( personaje.name!, style: TextStyle(fontSize: 16, overflow: .ellipsis),),
+                    ],
+                  )
+                ),
+              );
+            } else {
+              return Center( child: CircularProgressIndicator.adaptive(),);
+            }
+            
+          },
+        );
   }
 }

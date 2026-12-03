@@ -10,7 +10,7 @@ class DetailScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text( personaje.name ),),
+      appBar: AppBar(title: Text( personaje.name ?? 'Sin Nombre' ),),
       body: Center(
          child: Text('Detalle de ${personaje.name}'),
       ),
