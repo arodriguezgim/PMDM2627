@@ -29,10 +29,38 @@ class DetailScreen extends StatelessWidget {
                   personaje.image!,
                   fit: .cover,),
               ),
+            ),
+            Container(
+              padding: EdgeInsets.all(10),
+              height: size.height * 0.14,
+              width: double.infinity,
+              child: Row(
+                children: [
+                  cardData('Status', personaje.status.toString() =="Status.ALIVE" ? "ALIVE" : "DEAD" ),
+                  cardData('Specie', personaje.species.toString() ),
+                  cardData('Origin', personaje.origin!.name.toString() ),
+                ],
+              ),
             )
           ],
         ),
       )
     );
+  }
+
+  Expanded cardData(String titulo, String caracteristica) {
+    return Expanded(
+                  child: Card(
+                    child: Column(
+                      crossAxisAlignment: .center,
+                      mainAxisAlignment: .center,
+                      mainAxisSize: .max,
+                      children: [
+                        Text(titulo),
+                        Text( caracteristica, style: TextStyle(overflow: .ellipsis), )
+                      ],
+                    ),
+                  ),
+                );
   }
 }
