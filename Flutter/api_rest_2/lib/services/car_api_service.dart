@@ -6,11 +6,11 @@ class CarService {
 
   // Crearemos las variables que contendrán el URL, el host y el token
   final String _url = "https://car-data.p.rapidapi.com";
-  final String _headerKey = "API_KEY";
+  final String _headerKey = "97a1a3d93cmsh2cbaf70311496c5p141e5bjsn35659c2f1c9b";
   final String _headerHost = "car-data.p.rapidapi.com";
 
   Future<List<Car>> getCars() async {
-    var uri = Uri.parse(_url + "cars?limit=10&page=0");
+    var uri = Uri.parse(_url + "/cars?limit=10&page=0");
     var response = await http.get( uri, headers: {
       'x-rapidapi-key' : _headerKey,
       'x-rapidapi-host' : _headerHost
