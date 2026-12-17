@@ -1,7 +1,13 @@
 import 'package:alberto_firebase/firebase_options.dart';
+import 'package:alberto_firebase/provider/AuthProvider.dart';
+import 'package:alberto_firebase/screens/home_screen.dart';
+import 'package:alberto_firebase/screens/login_screen.dart';
+import 'package:alberto_firebase/screens/register_screen.dart';
+import 'package:alberto_firebase/screens/wrapper.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -27,15 +33,20 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Material App',
-      home: Scaffold(
-        appBar: AppBar(
-          title: const Text('Material App Bar'),
-        ),
-        body: const Center(
-          child: Text('Hello World'),
-        ),
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (context) => Authprovider(),)
+      ],
+      child: MaterialApp(
+        title: 'Firebase App',
+        debugShowCheckedModeBanner: false,
+        initialRoute: '/',
+        routes: {
+          '/'      : (context) => Wrapper(),
+          '/login' :(context) => LoginScreen(),
+          '/home'  :(context) => HomeScreen(),
+          '/register':(context) => RegisterScreen()
+        },
       ),
     );
   }
