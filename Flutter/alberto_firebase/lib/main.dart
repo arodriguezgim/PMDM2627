@@ -1,4 +1,5 @@
 import 'package:firebase_analytics/firebase_analytics.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
@@ -16,20 +17,12 @@ void main() async {
   await analytics.logEvent( name: "super_prueba", 
                             parameters: {'timestamp' : DateTime.now().toIso8601String()}
                             );
-  await FirebaseAnalytics.instance
-    .logBeginCheckout(
-      value: 10.0,
-      currency: 'USD',
-      items: [
-        AnalyticsEventItem(
-          itemName: 'Socks',
-          itemId: 'xjw73ndnw',
-          price: 10.0
-        ),
-      ],
-      coupon: '10PERCENTOFF'
-    );
 
+
+  // CRASHLYTICS - Forzamos un error para mostrarlo en el panel
+  //FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
+
+  //FirebaseCrashlytics.instance.crash();
 
   runApp(const MyApp());
 }
